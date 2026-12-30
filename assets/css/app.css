@@ -4757,6 +4757,7 @@ input {
     width: 16px;
     height: 16px;
     flex: 0 0 auto;
+    color: inherit;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
@@ -4767,6 +4768,25 @@ input {
 .ui-icon-sm {
     width: 14px;
     height: 14px;
+}
+
+.dashboard-nav-link .ui-icon,
+.correction-nav-link .ui-icon,
+.sidebar-logout .ui-icon,
+.correction-logout-btn .ui-icon,
+.dashboard-sidebar-collapse .ui-icon,
+.account-avatar .ui-icon,
+.operator-user-avatar .ui-icon,
+.correction-account-avatar .ui-icon {
+    color: inherit;
+    fill: none;
+    stroke: currentColor;
+}
+
+.correction-pagination .ui-icon {
+    color: inherit;
+    fill: none;
+    stroke: currentColor;
 }
 
 /* Remove all legacy Unicode pseudo-element icons */

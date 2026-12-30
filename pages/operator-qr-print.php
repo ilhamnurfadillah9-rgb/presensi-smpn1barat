@@ -77,9 +77,9 @@ if ($studentId > 0) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= escape_html($pageTitle) ?></title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/qrcode-generator.js')) ?>" defer></script>
-    <script src="<?= escape_html(app_url('assets/js/qr-codes.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/qrcode-generator.js')) ?>" defer></script>
+    <script src="<?= escape_html(asset_url('assets/js/qr-codes.js')) ?>" defer></script>
 </head>
 <body class="qr-print-page">
     <header class="qr-print-toolbar">

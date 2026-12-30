@@ -475,8 +475,8 @@ $timeValue = static fn(string $value): string => substr($value, 0, 5);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#153f7a">
     <title>Manajemen Mata Pelajaran dan Jadwal | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/dashboard.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/dashboard.js')) ?>" defer></script>
 </head>
 <body class="dashboard-page">
     <div class="dashboard-shell operator-dashboard-shell" id="dashboard-shell">

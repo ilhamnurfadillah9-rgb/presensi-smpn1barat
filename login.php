@@ -92,8 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1769d2">
     <title>Login | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/login.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/login.js')) ?>" defer></script>
 </head>
 <body class="login-page">
     <main class="login-layout">
@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 required
                             >
                             <button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/>
                                     <circle cx="12" cy="12" r="2.6"/>
                                 </svg>

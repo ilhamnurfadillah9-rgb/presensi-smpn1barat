@@ -72,8 +72,8 @@ unset($exportParams['format']);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cetak Laporan Presensi | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/report-print.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/report-print.js')) ?>" defer></script>
 </head>
 <body class="report-print-page">
     <div class="report-print-toolbar no-print">

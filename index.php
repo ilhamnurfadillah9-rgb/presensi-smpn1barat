@@ -18,7 +18,7 @@ if ($user !== null) {
     <meta name="theme-color" content="#1769d2">
     <meta name="description" content="Portal Sistem Informasi Presensi Siswa SMPN 1 Barat.">
     <title>SMPN 1 Barat | Portal Presensi</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
 </head>
 <body class="landing-page">
     <header class="landing-header">
@@ -51,7 +51,7 @@ if ($user !== null) {
                 </p>
                 <a class="landing-cta" href="<?= escape_html(app_url('login.php')) ?>">
                     Masuk ke Sistem
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14M13 6l6 6-6 6"/>
                     </svg>
                 </a>
@@ -68,7 +68,7 @@ if ($user !== null) {
                 >
                 <figcaption>
                     <span class="landing-caption-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M4 20V9l8-5 8 5v11M2 20h20M9 20v-6h6v6M8 10h.01M16 10h.01"/>
                         </svg>
                     </span>

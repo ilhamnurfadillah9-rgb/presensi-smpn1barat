@@ -138,8 +138,8 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#103b80">
     <title>Riwayat Perubahan Data | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/dashboard.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/dashboard.js')) ?>" defer></script>
 </head>
 <body class="correction-page">
     <div class="correction-shell" id="dashboard-shell">
@@ -156,39 +156,39 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
 
             <nav class="correction-nav" aria-label="Navigasi riwayat perubahan data">
                 <a class="correction-nav-link" href="<?= escape_html($homeUrl) ?>">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <?= ui_icon('dashboard', 'ui-icon') ?>
                     <span>Dashboard</span>
                 </a>
                 <?php if (in_array($roleCode, ['operator', 'guru_bk', 'wali_kelas'], true)): ?>
                     <a class="correction-nav-link" href="<?= escape_html(app_url('pages/verifikasi-izin.php')) ?>">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                        <?= ui_icon('user-check', 'ui-icon') ?>
                         <span>Verifikasi Pengajuan</span>
                     </a>
                 <?php endif; ?>
                 <?php if (in_array($roleCode, ['operator', 'wali_kelas', 'guru_bk', 'guru_mapel', 'guru_piket'], true)): ?>
                     <a class="correction-nav-link" href="<?= escape_html(app_url('pages/riwayat-presensi.php')) ?>">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <?= ui_icon('calendar', 'ui-icon') ?>
                         <span>Riwayat Presensi Siswa</span>
                     </a>
                 <?php endif; ?>
                 <?php if ($roleCode === 'operator'): ?>
                     <a class="correction-nav-link" href="<?= escape_html(app_url('pages/operator-koreksi-presensi.php')) ?>">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4M12 10v8M17 6v12"/></svg>
+                        <?= ui_icon('chart', 'ui-icon') ?>
                         <span>Koreksi Presensi</span>
                     </a>
                 <?php endif; ?>
                 <a class="correction-nav-link active" href="<?= escape_html($baseUrl) ?>" aria-current="page">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <?= ui_icon('list', 'ui-icon') ?>
                     <span>Riwayat Perubahan</span>
                 </a>
                 <?php if ($roleCode === 'guru_mapel'): ?>
                     <a class="correction-nav-link" href="<?= escape_html(app_url('pages/presensi-kelas.php')) ?>">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                        <?= ui_icon('file-text', 'ui-icon') ?>
                         <span>Presensi Kelas</span>
                     </a>
                 <?php elseif (in_array($roleCode, ['operator', 'guru_piket'], true)): ?>
                     <a class="correction-nav-link" href="<?= escape_html(app_url('pages/presensi-kedatangan.php')) ?>">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                        <?= ui_icon('file-text', 'ui-icon') ?>
                         <span>Presensi Kedatangan</span>
                     </a>
                 <?php endif; ?>
@@ -203,7 +203,7 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
                 <form action="<?= escape_html(app_url('logout.php')) ?>" method="post">
                     <input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>">
                     <button class="correction-logout-btn" type="submit">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+                        <?= ui_icon('log-out', 'ui-icon') ?>
                         <span>Keluar dari akun</span>
                     </button>
                 </form>
@@ -223,7 +223,7 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
                 </div>
                 <div class="correction-account-chip">
                     <span class="correction-account-avatar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                        <?= ui_icon('user', 'ui-icon') ?>
                     </span>
                     <strong><?= escape_html($user['role_name']) ?></strong>
                 </div>
@@ -346,7 +346,7 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
 
                         <form class="correction-filter-bar" method="get" action="<?= escape_html($baseUrl) ?>">
                             <div class="correction-search-wrap">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                                 <input id="audit-student" name="siswa" maxlength="100" value="<?= escape_html($filters['siswa']) ?>" placeholder="Cari siswa" aria-label="Cari nama siswa">
                             </div>
 

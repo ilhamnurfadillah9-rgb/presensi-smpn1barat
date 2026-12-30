@@ -52,13 +52,20 @@ function app_is_https(): bool
 $configuredBasePath = app_env('PRESENSI_APP_BASE_PATH');
 if ($configuredBasePath !== null && trim($configuredBasePath) !== '') {
     $trimmedBase = trim(str_replace('\\', '/', $configuredBasePath));
-    $scriptDirectory = $trimmedBase === '/' ? '' : '/' . trim($trimmedBase, '/');
+    $scriptDirectory = ($trimmedBase === '/' || $trimmedBase === '.') ? '' : '/' . trim($trimmedBase, '/');
 } else {
     $scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
     $scriptDirectory = rtrim(str_replace('\\', '/', dirname($scriptPath)), '/');
 
+    if ($scriptDirectory === '.' || $scriptDirectory === '\\') {
+        $scriptDirectory = '';
+    }
+
     if (basename($scriptDirectory) === 'pages') {
         $scriptDirectory = rtrim(str_replace('\\', '/', dirname($scriptDirectory)), '/');
+        if ($scriptDirectory === '.' || $scriptDirectory === '\\') {
+            $scriptDirectory = '';
+        }
     }
 }
 
@@ -68,6 +75,24 @@ define('APP_NAME', 'Sistem Informasi Presensi Siswa SMPN 1 Barat');
 function app_url(string $path = ''): string
 {
     return APP_BASE_PATH . '/' . ltrim($path, '/');
+}
+
+function asset_url(string $path): string
+{
+    static $versions = [];
+
+    $normalized = ltrim(str_replace('\\', '/', $path), '/');
+    $url = app_url($normalized);
+
+    if (!array_key_exists($normalized, $versions)) {
+        $fullPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $normalized);
+        $hash = is_file($fullPath) ? @md5_file($fullPath) : false;
+        $versions[$normalized] = is_string($hash) && $hash !== '' ? substr($hash, 0, 12) : null;
+    }
+
+    $version = $versions[$normalized];
+
+    return $version === null ? $url : $url . '?v=' . $version;
 }
 
 function redirect(string $url): never

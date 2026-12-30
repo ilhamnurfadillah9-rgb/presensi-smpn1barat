@@ -159,8 +159,8 @@ $exportQueryBase = $buildQuery(['page' => '']);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#103b80">
     <title><?= escape_html($currentMeta['title']) ?> | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/dashboard.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/dashboard.js')) ?>" defer></script>
 </head>
 <body class="correction-page">
     <div class="correction-shell" id="dashboard-shell">
@@ -177,35 +177,35 @@ $exportQueryBase = $buildQuery(['page' => '']);
 
             <nav class="correction-nav" aria-label="Navigasi rekapitulasi dan laporan">
                 <a class="correction-nav-link" href="<?= escape_html($homeUrl) ?>">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                    <?= ui_icon('home', 'ui-icon') ?>
                     <span>Dashboard</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'harian' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'harian', 'periode' => 'harian', 'page' => ''])) ?>"<?= $view === 'harian' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+                    <?= ui_icon('calendar', 'ui-icon') ?>
                     <span>Rekap Harian</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'mingguan' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'mingguan', 'periode' => 'mingguan', 'page' => ''])) ?>"<?= $view === 'mingguan' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <?= ui_icon('list', 'ui-icon') ?>
                     <span>Rekap Mingguan</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'bulanan' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'bulanan', 'periode' => 'bulanan', 'page' => ''])) ?>"<?= $view === 'bulanan' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                    <?= ui_icon('users', 'ui-icon') ?>
                     <span>Rekap Bulanan</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'rentang' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'rentang', 'periode' => 'rentang', 'page' => ''])) ?>"<?= $view === 'rentang' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    <?= ui_icon('dashboard', 'ui-icon') ?>
                     <span>Rekap Semester / Rentang</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'siswa' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'siswa', 'page' => ''])) ?>"<?= $view === 'siswa' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14v4M12 10v8M17 6v12"/></svg>
+                    <?= ui_icon('chart', 'ui-icon') ?>
                     <span>Laporan Siswa</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'kelas' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'kelas', 'page' => ''])) ?>"<?= $view === 'kelas' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <?= ui_icon('list-full', 'ui-icon') ?>
                     <span>Laporan Kelas</span>
                 </a>
                 <a class="correction-nav-link<?= $view === 'ekspor' ? ' active' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['view' => 'ekspor', 'page' => ''])) ?>"<?= $view === 'ekspor' ? ' aria-current="page"' : '' ?>>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+                    <?= ui_icon('file-down', 'ui-icon') ?>
                     <span>Ekspor Laporan</span>
                 </a>
             </nav>
@@ -219,7 +219,7 @@ $exportQueryBase = $buildQuery(['page' => '']);
                 <form action="<?= escape_html(app_url('logout.php')) ?>" method="post">
                     <input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>">
                     <button class="correction-logout-btn" type="submit">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+                        <?= ui_icon('log-out', 'ui-icon') ?>
                         <span>Keluar dari akun</span>
                     </button>
                 </form>
@@ -239,7 +239,7 @@ $exportQueryBase = $buildQuery(['page' => '']);
                 </div>
                 <div class="correction-account-chip">
                     <span class="correction-account-avatar" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                        <?= ui_icon('user', 'ui-icon') ?>
                     </span>
                     <strong><?= escape_html($user['role_name']) ?></strong>
                 </div>
@@ -398,7 +398,7 @@ $exportQueryBase = $buildQuery(['page' => '']);
                     <?php if ($view === 'siswa' && $selectedStudent !== null): ?>
                         <section class="correction-card report-identity-card">
                             <div class="correction-account-avatar report-identity-avatar" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                                <?= ui_icon('user', 'ui-icon') ?>
                             </div>
                             <div>
                                 <h2><?= escape_html((string) $selectedStudent['nama_lengkap']) ?></h2>
@@ -509,7 +509,7 @@ $exportQueryBase = $buildQuery(['page' => '']);
                             </select>
 
                             <div class="correction-search-wrap">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                                 <input name="q" maxlength="100" value="<?= escape_html($filters['q']) ?>" placeholder="Cari siswa atau NIS" aria-label="Cari nama siswa atau NIS">
                             </div>
 

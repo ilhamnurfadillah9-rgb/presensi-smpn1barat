@@ -24,7 +24,7 @@ try {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Dashboard tidak tersedia | SMPN 1 Barat</title>
-        <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
+        <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
     </head>
     <body class="dashboard-error-page">
         <main class="dashboard-error-card">
@@ -70,8 +70,8 @@ $statusClasses = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102f5c">
     <title>Dashboard <?= escape_html($user['role_name']) ?> | SMPN 1 Barat</title>
-    <link rel="stylesheet" href="<?= escape_html(app_url('assets/css/app.css')) ?>">
-    <script src="<?= escape_html(app_url('assets/js/dashboard.js')) ?>" defer></script>
+    <link rel="stylesheet" href="<?= escape_html(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= escape_html(asset_url('assets/js/dashboard.js')) ?>" defer></script>
 </head>
 <body class="dashboard-page">
     <div class="dashboard-shell<?= $isOperatorDashboard ? ' operator-dashboard-shell' : '' ?>" id="dashboard-shell">
@@ -483,8 +483,8 @@ $statusClasses = [
         </main>
     </div>
     <?php if ($user['role_code'] === 'siswa'): ?>
-        <script src="<?= escape_html(app_url('assets/js/qrcode-generator.js')) ?>" defer></script>
-        <script src="<?= escape_html(app_url('assets/js/qr-codes.js')) ?>" defer></script>
+        <script src="<?= escape_html(asset_url('assets/js/qrcode-generator.js')) ?>" defer></script>
+        <script src="<?= escape_html(asset_url('assets/js/qr-codes.js')) ?>" defer></script>
     <?php endif; ?>
 </body>
 </html>

@@ -37,10 +37,11 @@ server {
         try_files $uri $uri/ =404;
     }
 
-    # Cache ringan untuk aset statis
+    # Cache aset statis aman dengan cache-busting (?v=<hash>) dan validasi ulang
     location ^~ /assets/ {
-        expires 7d;
-        add_header Cache-Control "public, max-age=604800";
+        expires 1d;
+        add_header Cache-Control "public, max-age=86400, must-revalidate" always;
+        add_header X-Content-Type-Options "nosniff" always;
         try_files $uri =404;
     }
 
