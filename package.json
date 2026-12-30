@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Browser-side QR rendering for the SMPN 1 Barat attendance application",
+  "dependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}

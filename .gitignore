@@ -1,0 +1,30 @@
+# Konfigurasi database lokal & rahasia
+config/database.local.php
+.env
+.env.*
+!.env.example
+
+# Dependensi lokal
+node_modules/
+vendor/
+
+# Log & berkas sementara
+*.log
+error_log
+*.tmp
+*.bak
+*.swp
+*.sql.gz
+*.sql.zip
+
+# Penyimpanan unggahan lokal (jika diletakkan dalam folder proyek)
+storage/
+uploads/
+presensi-private/
+
+# File sistem & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

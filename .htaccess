@@ -1,0 +1,26 @@
+# Keamanan dasar untuk deployment Apache (PHP + MySQL)
+# Kompatibel untuk domain utama maupun subfolder.
+
+Options -Indexes
+
+# Blokir akses langsung ke file tersembunyi (.git, .env, .htaccess, dll.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses langsung ke file konfigurasi, dokumentasi, dan manifest
+<FilesMatch "(?i)(^composer\.(json|lock)$|^package(-lock)?\.json$|^README\.md$|\.sql$|\.example$|\.log$)">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses langsung ke direktori internal aplikasi
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|node_modules)(/|$) - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
