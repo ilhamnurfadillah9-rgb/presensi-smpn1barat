@@ -186,7 +186,7 @@ if (isset($_GET['download'])) {
     $filePath = is_string($storedPath) ? student_leave_proof_absolute_path($storedPath) : null;
     if ($filePath === null) {
         http_response_code(404);
-        exit('Berkas tidak ditemukan.');
+        exit('Berkas lampiran tidak ditemukan atau sudah tidak tersedia di penyimpanan server.');
     }
 
     $extension = strtolower((string) pathinfo($filePath, PATHINFO_EXTENSION));
@@ -309,7 +309,7 @@ $homeUrl = role_home_url($user['role_code']) ?? app_url('login.php');
                             <div class="management-detail-item"><dt>Status</dt><dd><span class="management-status<?= $detail['status_pengajuan'] === 'Disetujui' ? ' active' : ($detail['status_pengajuan'] === 'Menunggu' ? ' pending' : ' inactive') ?>"><?= escape_html($detail['status_pengajuan']) ?></span></dd></div>
                             <div class="management-detail-item"><dt>Waktu pengajuan</dt><dd><?= escape_html($detail['waktu_pengajuan']) ?> WIB</dd></div>
                             <div class="management-detail-item"><dt>Alasan</dt><dd><?= nl2br(escape_html($detail['alasan'])) ?></dd></div>
-                            <div class="management-detail-item"><dt>Dokumen pendukung</dt><dd><?php if (is_string($detail['bukti_file']) && $detail['bukti_file'] !== ''): ?><a class="management-button small" href="<?= escape_html($baseUrl . '?download=' . (int) $detail['id_pengajuan']) ?>">Unduh dokumen</a><?php else: ?>Tidak ada dokumen dilampirkan<?php endif; ?></dd></div>
+                            <div class="management-detail-item"><dt>Dokumen pendukung</dt><dd><?php if (is_string($detail['bukti_file']) && $detail['bukti_file'] !== ''): ?><?php if (student_leave_proof_is_available($detail['bukti_file'])): ?><a class="management-button small" href="<?= escape_html($baseUrl . '?download=' . (int) $detail['id_pengajuan']) ?>">Unduh dokumen</a><?php else: ?><span class="management-status inactive">Berkas tidak tersedia di server</span><?php endif; ?><?php else: ?>Tidak ada dokumen dilampirkan<?php endif; ?></dd></div>
                         </dl>
                         <?php if ($detail['status_pengajuan'] === 'Menunggu'): ?>
                             <form class="management-form management-spaced" method="post" action="<?= escape_html($baseUrl) ?>">
@@ -355,7 +355,7 @@ $homeUrl = role_home_url($user['role_code']) ?? app_url('login.php');
                                 <td><?= escape_html($request['jenis_pengajuan']) ?></td>
                                 <td><?= escape_html($request['tanggal_mulai'] . '–' . $request['tanggal_selesai']) ?></td>
                                 <td><?= escape_html($request['alasan']) ?></td>
-                                <td><?php if (is_string($request['bukti_file']) && $request['bukti_file'] !== ''): ?><a href="<?= escape_html($baseUrl . '?download=' . (int) $request['id_pengajuan']) ?>">Unduh</a><?php else: ?>—<?php endif; ?></td>
+                                <td><?php if (is_string($request['bukti_file']) && $request['bukti_file'] !== ''): ?><?php if (student_leave_proof_is_available($request['bukti_file'])): ?><a href="<?= escape_html($baseUrl . '?download=' . (int) $request['id_pengajuan']) ?>">Unduh</a><?php else: ?><span class="management-status inactive">Tidak tersedia</span><?php endif; ?><?php else: ?>—<?php endif; ?></td>
                                 <td><span class="management-status<?= $request['status_pengajuan'] === 'Disetujui' ? ' active' : ($request['status_pengajuan'] === 'Menunggu' ? ' pending' : ' inactive') ?>"><?= escape_html($request['status_pengajuan']) ?></span><?php if (is_string($request['nama_verifikator'])): ?><small><?= escape_html($request['nama_verifikator'] . ' · ' . $request['waktu_verifikasi']) ?> WIB</small><?php endif; ?></td>
                                 <td><a class="management-button small" href="<?= escape_html($baseUrl . '?detail=' . (int) $request['id_pengajuan']) ?>">Detail<?= $request['status_pengajuan'] === 'Menunggu' ? ' / Verifikasi' : '' ?></a></td>
                             </tr>

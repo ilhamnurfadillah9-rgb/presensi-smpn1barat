@@ -4,8 +4,51 @@ declare(strict_types=1);
 
 date_default_timezone_set('Asia/Jakarta');
 
-$configuredBasePath = getenv('PRESENSI_APP_BASE_PATH');
-if (is_string($configuredBasePath) && trim($configuredBasePath) !== '') {
+function app_env(string $name): ?string
+{
+    $value = getenv($name);
+    if (is_string($value) && $value !== '') {
+        return $value;
+    }
+    if (isset($_ENV[$name]) && is_string($_ENV[$name]) && $_ENV[$name] !== '') {
+        return $_ENV[$name];
+    }
+    if (isset($_SERVER[$name]) && is_string($_SERVER[$name]) && $_SERVER[$name] !== '') {
+        return $_SERVER[$name];
+    }
+
+    return null;
+}
+
+function app_is_https(): bool
+{
+    if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+        return true;
+    }
+
+    $forwardedProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+    if (is_string($forwardedProto) && $forwardedProto !== '') {
+        $firstProto = strtolower(trim(explode(',', $forwardedProto)[0]));
+        if ($firstProto === 'https') {
+            return true;
+        }
+    }
+
+    $forwardedSsl = $_SERVER['HTTP_X_FORWARDED_SSL'] ?? '';
+    if (is_string($forwardedSsl) && strtolower(trim($forwardedSsl)) === 'on') {
+        return true;
+    }
+
+    $frontEndHttps = $_SERVER['HTTP_FRONT_END_HTTPS'] ?? '';
+    if (is_string($frontEndHttps) && strtolower(trim($frontEndHttps)) === 'on') {
+        return true;
+    }
+
+    return (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+}
+
+$configuredBasePath = app_env('PRESENSI_APP_BASE_PATH');
+if ($configuredBasePath !== null && trim($configuredBasePath) !== '') {
     $trimmedBase = trim(str_replace('\\', '/', $configuredBasePath));
     $scriptDirectory = $trimmedBase === '/' ? '' : '/' . trim($trimmedBase, '/');
 } else {
@@ -49,7 +92,7 @@ ini_set('session.gc_maxlifetime', (string) (30 * 24 * 60 * 60));
 session_set_cookie_params([
     'lifetime' => $sessionLifetime,
     'path' => $sessionPath,
-    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'secure' => app_is_https(),
     'httponly' => true,
     'samesite' => 'Lax',
 ]);

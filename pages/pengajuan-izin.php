@@ -132,7 +132,7 @@ if (is_array($student) && isset($_GET['download']) && is_string($_GET['download'
     $filePath = is_string($storedPath) ? student_leave_proof_absolute_path($storedPath) : null;
     if ($filePath === null) {
         http_response_code(404);
-        exit('Berkas tidak ditemukan.');
+        exit('Berkas lampiran tidak ditemukan atau sudah tidak tersedia di penyimpanan server.');
     }
 
     $extension = strtolower((string) pathinfo($filePath, PATHINFO_EXTENSION));
@@ -169,6 +169,8 @@ $homeUrl = role_home_url('siswa') ?? app_url('login.php');
 $studentCanSubmit = is_array($student)
     && $student['status_siswa'] === 'Aktif'
     && (int) $student['is_active'] === 1;
+$uploadAllowed = student_leave_upload_allowed();
+$uploadNotice = student_leave_upload_notice();
 
 ?>
 <!doctype html>
@@ -221,7 +223,7 @@ $studentCanSubmit = is_array($student)
                             <div class="management-detail-item"><dt>Status</dt><dd><span class="management-status<?= $detail['status_pengajuan'] === 'Disetujui' ? ' active' : ($detail['status_pengajuan'] === 'Menunggu' ? ' pending' : ' inactive') ?>"><?= escape_html($detail['status_pengajuan']) ?></span></dd></div>
                             <div class="management-detail-item"><dt>Waktu pengajuan</dt><dd><?= escape_html($detail['waktu_pengajuan']) ?> WIB</dd></div>
                             <div class="management-detail-item"><dt>Alasan</dt><dd><?= nl2br(escape_html($detail['alasan'])) ?></dd></div>
-                            <div class="management-detail-item"><dt>Berkas pendukung</dt><dd><?php if (is_string($detail['bukti_file']) && $detail['bukti_file'] !== ''): ?><a class="management-button small" href="<?= escape_html($baseUrl . '?download=' . (int) $detail['id_pengajuan']) ?>">Unduh berkas</a><?php else: ?>Tidak ada berkas dilampirkan<?php endif; ?></dd></div>
+                            <div class="management-detail-item"><dt>Berkas pendukung</dt><dd><?php if (is_string($detail['bukti_file']) && $detail['bukti_file'] !== ''): ?><?php if (student_leave_proof_is_available($detail['bukti_file'])): ?><a class="management-button small" href="<?= escape_html($baseUrl . '?download=' . (int) $detail['id_pengajuan']) ?>">Unduh berkas</a><?php else: ?><span class="management-status inactive">Berkas tidak tersedia di server</span><?php endif; ?><?php else: ?>Tidak ada berkas dilampirkan<?php endif; ?></dd></div>
                         </dl>
                         <div class="management-table-wrap management-spaced"><table class="management-table">
                             <thead><tr><th>Waktu verifikasi</th><th>Petugas</th><th>Keputusan</th><th>Catatan</th></tr></thead>
@@ -247,7 +249,7 @@ $studentCanSubmit = is_array($student)
                             <div class="management-form-field"><label for="request-start">Tanggal mulai</label><input id="request-start" name="tanggal_mulai" type="date" value="<?= escape_html(is_string($_POST['tanggal_mulai'] ?? null) ? $_POST['tanggal_mulai'] : '') ?>" required></div>
                             <div class="management-form-field"><label for="request-end">Tanggal selesai</label><input id="request-end" name="tanggal_selesai" type="date" value="<?= escape_html(is_string($_POST['tanggal_selesai'] ?? null) ? $_POST['tanggal_selesai'] : '') ?>" required></div>
                             <div class="management-form-field"><label for="request-reason">Alasan atau keterangan</label><textarea id="request-reason" name="alasan" rows="4" maxlength="2000" required><?= escape_html(is_string($_POST['alasan'] ?? null) ? $_POST['alasan'] : '') ?></textarea></div>
-                            <div class="management-form-field"><label for="request-proof">Berkas pendukung (opsional)</label><input id="request-proof" name="bukti_file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><small>PDF, JPG/JPEG, atau PNG; maksimal 5 MB. Berkas disimpan di luar document root.</small></div>
+                            <div class="management-form-field"><label for="request-proof">Berkas pendukung (opsional)</label><input id="request-proof" name="bukti_file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"<?= $uploadAllowed ? '' : ' disabled' ?>><small><?= escape_html($uploadNotice ?? 'PDF, JPG/JPEG, atau PNG; maksimal 5 MB. Berkas disimpan di luar document root.') ?></small></div>
                             <div class="management-form-actions"><button class="management-button primary" type="submit">Kirim pengajuan</button></div>
                         </form>
                     <?php endif; ?>
@@ -266,7 +268,7 @@ $studentCanSubmit = is_array($student)
                                 <td><?= escape_html($request['alasan']) ?></td>
                                 <td><?= escape_html($request['waktu_pengajuan']) ?> WIB</td>
                                 <td><span class="management-status<?= $request['status_pengajuan'] === 'Disetujui' ? ' active' : ($request['status_pengajuan'] === 'Menunggu' ? ' pending' : ' inactive') ?>"><?= escape_html($request['status_pengajuan']) ?></span></td>
-                                <td><?php if (is_string($request['bukti_file']) && $request['bukti_file'] !== ''): ?><a href="<?= escape_html($baseUrl . '?download=' . (int) $request['id_pengajuan']) ?>">Unduh</a><?php else: ?>—<?php endif; ?></td>
+                                <td><?php if (is_string($request['bukti_file']) && $request['bukti_file'] !== ''): ?><?php if (student_leave_proof_is_available($request['bukti_file'])): ?><a href="<?= escape_html($baseUrl . '?download=' . (int) $request['id_pengajuan']) ?>">Unduh</a><?php else: ?><span class="management-status inactive">Tidak tersedia</span><?php endif; ?><?php else: ?>—<?php endif; ?></td>
                                 <td><a class="management-button small" href="<?= escape_html($baseUrl . '?detail=' . (int) $request['id_pengajuan']) ?>">Lihat detail</a></td>
                             </tr>
                         <?php endforeach; endif; ?>

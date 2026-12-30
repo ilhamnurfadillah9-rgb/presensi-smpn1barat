@@ -98,19 +98,29 @@ Repository ini **tidak** menyertakan username/password asli maupun akun demo sta
    - Untuk **subfolder**: letakkan isi proyek di `public_html/presensi-smpn1barat/`.
    - Path URL dan cookie session terdeteksi otomatis baik pada domain utama maupun subfolder.
 2. **Konfigurasi Database**:
-   - **Opsi A (direkomendasikan)**: atur environment variable pada panel hosting / konfigurasi virtual host:
+   - **Opsi A — EthioDeploy / PaaS (`DATABASE_URL`, direkomendasikan)**: atur environment variable `DATABASE_URL` pada dashboard hosting (contoh format: `mysql://USER:PASSWORD@HOST:PORT/DATABASE`). Aplikasi otomatis mem-parse host, port, nama database, username, password (termasuk karakter URL-encoded), serta parameter opsional `ssl-mode`/`charset`.
+   - **Opsi B — Environment variable terpisah**:
      - `PRESENSI_DB_HOST`
      - `PRESENSI_DB_PORT`
      - `PRESENSI_DB_NAME`
      - `PRESENSI_DB_USER`
      - `PRESENSI_DB_PASSWORD`
-   - **Opsi B**: buat `config/database.local.php` dari `config/database.example.php` langsung di server (pastikan izin file `0640` atau `0600`).
-3. **Environment Variable Opsional** (lihat `.env.example`):
-   - `PRESENSI_APP_BASE_PATH` — kosongkan untuk deteksi otomatis; isi `/` untuk domain utama atau `/nama-subfolder` bila menggunakan reverse proxy.
-   - `PRESENSI_UPLOAD_DIR` — path absolut folder **di luar** `public_html` untuk menyimpan lampiran pengajuan izin/sakit (contoh: `/home/username/presensi-private/uploads/izin`), pastikan dapat ditulis oleh user web server.
-4. **Database & Migrasi**:
+     - Opsional SSL: `PRESENSI_DB_SSL_MODE` (`REQUIRED`, `VERIFY_CA`, `VERIFY_IDENTITY`, `DISABLED`) dan `PRESENSI_DB_SSL_CA`.
+   - **Opsi C — Lokal (Laragon)**: salin `config/database.example.php` menjadi `config/database.local.php`. Jika `DATABASE_URL` tidak diset, konfigurasi lokal tetap dipakai otomatis.
+3. **Kompatibilitas Nginx (EthioDeploy)**:
+   - EthioDeploy menggunakan Nginx sehingga file `.htaccess` tidak dibaca.
+   - Seluruh halaman aplikasi menggunakan path `.php` eksplisit (`/index.php`, `/login.php`, `/logout.php`, `/pages/*.php`) sehingga berjalan tanpa aturan rewrite SPA.
+   - Gunakan [nginx.conf.example](nginx.conf.example) sebagai acuan untuk memblokir akses langsung ke `/app/`, `/config/`, `/database/`, dotfiles (`.env`, `.git`), serta file `.sql`/`.example`/`.log`.
+   - Deteksi HTTPS sudah mendukung header reverse proxy (`X-Forwarded-Proto`, `X-Forwarded-Ssl`, `Front-End-Https`) sehingga cookie session `Secure` aktif otomatis di balik proxy TLS.
+4. **Penyimpanan Lampiran pada Filesystem Sementara (Ephemeral)**:
+   - Saat berjalan dengan `DATABASE_URL` tanpa `PRESENSI_UPLOAD_DIR`, aplikasi otomatis mendeteksi mode filesystem sementara dan menonaktifkan unggahan lampiran baru agar berkas tidak hilang diam-diam saat restart/redeploy. Pengajuan izin/sakit **tanpa lampiran** tetap dapat dikirim normal.
+   - Untuk lampiran lama yang tercatat di database namun berkas fisiknya tidak ada di server, antarmuka otomatis menampilkan label `Berkas tidak tersedia di server` alih-alih tautan unduh rusak.
+   - Jika hosting menyediakan volume persisten di luar document root, atur `PRESENSI_UPLOAD_DIR` ke path absolut volume tersebut.
+5. **Kompatibilitas PHP 8.4 & MySQL 8.4**:
+   - Aplikasi memakai `PDO` (`pdo_mysql`) dengan prepared statements, `STRICT_TYPES`, tanpa fungsi deprecated PHP 8.4, serta query `GROUP BY` yang kompatibel dengan mode ketat `ONLY_FULL_GROUP_BY` pada MySQL 8.4.
+6. **Database & Migrasi**:
    - Impor skema database utama melalui phpMyAdmin atau CLI MySQL.
    - Jalankan ketiga file SQL pada `database/migrations/`.
-5. **Keamanan & HTTPS**:
+7. **Keamanan & HTTPS**:
    - Aktifkan SSL/HTTPS di hosting (cookie session otomatis memakai flag `Secure` saat HTTPS aktif).
-   - Pada Apache, file `.htaccess` yang disertakan akan menonaktifkan directory listing serta memblokir akses langsung ke `app/`, `config/`, `database/`, `.env`, dan file tersembunyi lainnya. Jika memakai Nginx, terapkan aturan `deny all` serupa untuk direktori tersebut.
+   - Pada Apache, file `.htaccess` melindungi direktori internal; pada Nginx, gunakan aturan di `nginx.conf.example`.

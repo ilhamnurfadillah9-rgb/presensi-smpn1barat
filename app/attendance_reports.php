@@ -604,9 +604,7 @@ function attendance_report_trend(PDO $pdo, array $context, array $filters): arra
         $bucketExpr = $useWeeklyBuckets
             ? "CONCAT('Pekan ', LEAST(5, FLOOR((DAY(pc.tanggal) - 1) / 7) + 1))"
             : "DATE_FORMAT(pc.tanggal, '%Y-%m-%d')";
-        $orderExpr = $useWeeklyBuckets
-            ? 'MIN(pc.tanggal)'
-            : 'pc.tanggal';
+        $orderExpr = 'MIN(pc.tanggal)';
         $sql = 'SELECT ' . $bucketExpr . ' AS bucket, '
             . 'COUNT(*) AS total, '
             . "SUM(pc.status = 'Hadir') AS hadir, "
@@ -643,9 +641,7 @@ function attendance_report_trend(PDO $pdo, array $context, array $filters): arra
         $bucketExpr = $useWeeklyBuckets
             ? "CONCAT('Pekan ', LEAST(5, FLOOR((DAY(a.tanggal) - 1) / 7) + 1))"
             : "DATE_FORMAT(a.tanggal, '%Y-%m-%d')";
-        $orderExpr = $useWeeklyBuckets
-            ? 'MIN(a.tanggal)'
-            : 'a.tanggal';
+        $orderExpr = 'MIN(a.tanggal)';
         $sql = 'SELECT ' . $bucketExpr . ' AS bucket, '
             . 'COUNT(*) AS total, '
             . "SUM(a.status = 'Hadir') AS hadir, "

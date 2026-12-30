@@ -1,0 +1,58 @@
+# Contoh konfigurasi Nginx untuk Sistem Informasi Presensi Siswa SMPN 1 Barat
+# (Referensi untuk hosting berbasis Nginx seperti EthioDeploy karena .htaccess tidak dibaca Nginx)
+
+server {
+    listen 80;
+    server_name _;
+    root /var/www/html;
+    index index.php;
+
+    charset utf-8;
+    client_max_body_size 6M;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Blokir akses ke file tersembunyi (.git, .env, .htaccess, dll.) kecuali .well-known
+    location ~ /\.(?!well-known) {
+        deny all;
+        return 404;
+    }
+
+    # Blokir akses langsung ke direktori internal aplikasi
+    location ~* ^/(app|config|database|node_modules|vendor)(/|$) {
+        deny all;
+        return 404;
+    }
+
+    # Blokir akses ke file konfigurasi, migrasi SQL, dan dokumentasi
+    location ~* (\.sql$|\.example$|\.log$|/composer\.(json|lock)$|/package(-lock)?\.json$|/README\.md$|/nginx\.conf\.example$) {
+        deny all;
+        return 404;
+    }
+
+    # Entry point eksplisit (aplikasi menggunakan file PHP langsung, bukan front controller SPA)
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Cache ringan untuk aset statis
+    location ^~ /assets/ {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    # Eksekusi PHP-FPM (PHP 8.4)
+    location ~ \.php$ {
+        try_files $uri =404;
+        include fastcgi_params;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param SCRIPT_NAME $fastcgi_script_name;
+        # Teruskan status HTTPS bila berada di belakang reverse proxy TLS
+        fastcgi_param HTTP_X_FORWARDED_PROTO $http_x_forwarded_proto;
+    }
+}

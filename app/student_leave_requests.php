@@ -2,17 +2,84 @@
 
 declare(strict_types=1);
 
+function student_leave_env(string $name): ?string
+{
+    $value = getenv($name);
+    if (is_string($value) && $value !== '') {
+        return $value;
+    }
+    if (isset($_ENV[$name]) && is_string($_ENV[$name]) && $_ENV[$name] !== '') {
+        return $_ENV[$name];
+    }
+    if (isset($_SERVER[$name]) && is_string($_SERVER[$name]) && $_SERVER[$name] !== '') {
+        return $_SERVER[$name];
+    }
+
+    return null;
+}
+
+function student_leave_is_ephemeral_environment(): bool
+{
+    $forcedFlag = student_leave_env('PRESENSI_EPHEMERAL_FS');
+    if ($forcedFlag === '1' || strtolower((string) $forcedFlag) === 'true') {
+        return true;
+    }
+    if ($forcedFlag === '0' || strtolower((string) $forcedFlag) === 'false') {
+        return false;
+    }
+
+    // Hosting PaaS (seperti EthioDeploy) menyediakan DATABASE_URL dan filesystem sementara.
+    return student_leave_env('DATABASE_URL') !== null
+        && student_leave_env('PRESENSI_UPLOAD_DIR') === null;
+}
+
+function student_leave_upload_allowed(): bool
+{
+    if (!student_leave_is_ephemeral_environment()) {
+        return true;
+    }
+
+    return student_leave_env('PRESENSI_ALLOW_EPHEMERAL_UPLOADS') === '1';
+}
+
+function student_leave_upload_notice(): ?string
+{
+    if (!student_leave_is_ephemeral_environment()) {
+        return null;
+    }
+
+    if (student_leave_upload_allowed()) {
+        return 'Peringatan hosting: server menggunakan penyimpanan sementara. Berkas lampiran dapat hilang saat container dimulai ulang atau di-deploy ulang; serahkan bukti fisik ke petugas bila diperlukan.';
+    }
+
+    return 'Lampiran berkas dinonaktifkan pada server hosting ini karena filesystem bersifat sementara (menghindari kehilangan bukti). Anda tetap dapat mengirim pengajuan tanpa lampiran dan menyerahkan bukti fisik ke petugas sekolah.';
+}
+
 function student_leave_upload_directory(): string
 {
-    $configured = getenv('PRESENSI_UPLOAD_DIR');
-    if (is_string($configured) && trim($configured) !== '') {
+    $configured = student_leave_env('PRESENSI_UPLOAD_DIR');
+    if ($configured !== null && trim($configured) !== '') {
         return rtrim(trim($configured), '/\\');
+    }
+
+    if (student_leave_is_ephemeral_environment()) {
+        return rtrim(sys_get_temp_dir(), '/\\')
+            . DIRECTORY_SEPARATOR . 'presensi-private'
+            . DIRECTORY_SEPARATOR . 'uploads'
+            . DIRECTORY_SEPARATOR . 'izin';
     }
 
     return dirname(__DIR__, 3)
         . DIRECTORY_SEPARATOR . 'presensi-private'
         . DIRECTORY_SEPARATOR . 'uploads'
         . DIRECTORY_SEPARATOR . 'izin';
+}
+
+function student_leave_proof_is_available(?string $relativePath): bool
+{
+    return is_string($relativePath)
+        && $relativePath !== ''
+        && student_leave_proof_absolute_path($relativePath) !== null;
 }
 
 function student_leave_validate_dates(string $startDate, string $endDate): void
@@ -47,6 +114,12 @@ function student_leave_store_proof(?array $upload): ?string
     }
     if ($error === UPLOAD_ERR_NO_FILE) {
         return null;
+    }
+    if (!student_leave_upload_allowed()) {
+        throw new RuntimeException(
+            'Penyimpanan berkas permanen belum dikonfigurasi pada server hosting ini. '
+            . 'Kirim pengajuan tanpa lampiran dan serahkan bukti fisik kepada petugas sekolah.'
+        );
     }
     if ($error !== UPLOAD_ERR_OK) {
         throw new RuntimeException('Unggah berkas gagal. Periksa ukuran berkas dan coba kembali.');
