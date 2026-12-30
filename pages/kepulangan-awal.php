@@ -298,17 +298,17 @@ $homeUrlForRole = role_home_url($user['role_code']) ?? app_url('login.php');
             </a>
             <div class="sidebar-section-label">MENU UTAMA</div>
             <nav class="dashboard-navigation" aria-label="Navigasi kepulangan awal">
-                <a class="dashboard-nav-link" href="<?= escape_html($homeUrlForRole) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Dashboard</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html($homeUrlForRole) ?>"><?= ui_icon('dashboard', 'ui-icon nav-icon') ?><span>Dashboard</span></a>
                 <?php if ($studentMode): ?>
-                    <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/pengajuan-izin.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Pengajuan Izin dan Sakit</span></a>
+                    <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/pengajuan-izin.php')) ?>"><?= ui_icon('file-text', 'ui-icon nav-icon') ?><span>Pengajuan Izin dan Sakit</span></a>
                 <?php else: ?>
-                    <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kepulangan.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Presensi Kepulangan</span></a>
-                    <a class="dashboard-nav-link active" href="<?= escape_html($baseUrl) ?>" aria-current="page"><span class="nav-marker" aria-hidden="true"></span><span>Kepulangan Awal</span></a>
+                    <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kepulangan.php')) ?>"><?= ui_icon('log-out', 'ui-icon nav-icon') ?><span>Presensi Kepulangan</span></a>
+                    <a class="dashboard-nav-link active" href="<?= escape_html($baseUrl) ?>" aria-current="page"><?= ui_icon('clock', 'ui-icon nav-icon') ?><span>Kepulangan Awal</span></a>
                 <?php endif; ?>
             </nav>
             <div class="dashboard-sidebar-bottom">
-                <div class="dashboard-account"><span class="account-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($user['username'], 0, 1))) ?></span><span class="account-copy"><strong><?= escape_html($user['username']) ?></strong><small><?= escape_html($user['role_name']) ?></small></span></div>
-                <form action="<?= escape_html(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>"><button class="sidebar-logout" type="submit"><span aria-hidden="true">↗</span>Keluar dari akun</button></form>
+                <div class="dashboard-account"><span class="account-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span><span class="account-copy"><strong><?= escape_html($user['username']) ?></strong><small><?= escape_html($user['role_name']) ?></small></span></div>
+                <form action="<?= escape_html(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>"><button class="sidebar-logout" type="submit"><?= ui_icon('log-out', 'ui-icon') ?><span>Keluar dari akun</span></button></form>
             </div>
         </aside>
         <main class="dashboard-main">
@@ -318,7 +318,7 @@ $homeUrlForRole = role_home_url($user['role_code']) ?? app_url('login.php');
                     <h1><?= escape_html($homeLabel) ?></h1>
                     <p class="operator-current-date"><?= $studentMode && is_array($student) ? escape_html($student['nama_lengkap'] . ' · ' . ($student['nama_kelas'] ?? 'Kelas belum terhubung')) : escape_html($user['role_name']) ?></p>
                 </div>
-                <div class="operator-user-label"><span class="operator-user-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($user['username'], 0, 1))) ?></span><strong><?= escape_html($user['role_name']) ?></strong></div>
+                <div class="operator-user-label"><span class="operator-user-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span><strong><?= escape_html($user['role_name']) ?></strong></div>
             </header>
             <section class="dashboard-content operator-management-content">
                 <?php if ($noticeMessage !== null): ?><div class="management-alert success" role="status"><?= escape_html($noticeMessage) ?></div><?php endif; ?>

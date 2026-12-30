@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/ui_icons.php';
+
 date_default_timezone_set('Asia/Jakarta');
 
 function app_env(string $name): ?string

@@ -485,30 +485,30 @@ $timeValue = static fn(string $value): string => substr($value, 0, 5);
                 <img src="<?= escape_html(app_url('assets/images/logo-smpn1-barat.png')) ?>" alt="" width="44" height="56">
                 <span><strong>SMPN 1 BARAT</strong><small>Portal Presensi</small></span>
             </a>
-            <button class="dashboard-sidebar-collapse" type="button" aria-label="Ciutkan navigasi" aria-expanded="true"><span aria-hidden="true">‹</span></button>
+            <button class="dashboard-sidebar-collapse" type="button" aria-label="Ciutkan navigasi" aria-expanded="true"><?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?></button>
             <div class="sidebar-section-label">MENU UTAMA</div>
             <nav class="dashboard-navigation" aria-label="Navigasi Operator">
-                <a class="dashboard-nav-link" href="<?= escape_html(role_home_url('operator') ?? app_url('login.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Dashboard</span></a>
-                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-users.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Manajemen Pengguna</span></a>
-                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-classes.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Manajemen Kelas</span></a>
-                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-qr.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>QR Code Siswa</span></a>
-                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kedatangan.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Presensi Kedatangan</span></a>
-                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kepulangan.php')) ?>"><span class="nav-marker" aria-hidden="true"></span><span>Presensi Kepulangan</span></a>
-                <a class="dashboard-nav-link active" href="<?= escape_html($baseUrl) ?>" aria-current="page"><span class="nav-marker" aria-hidden="true"></span><span>Mata Pelajaran &amp; Jadwal</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(role_home_url('operator') ?? app_url('login.php')) ?>"><?= ui_icon('dashboard', 'ui-icon nav-icon') ?><span>Dashboard</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-users.php')) ?>"><?= ui_icon('users', 'ui-icon nav-icon') ?><span>Manajemen Pengguna</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-classes.php')) ?>"><?= ui_icon('classes', 'ui-icon nav-icon') ?><span>Manajemen Kelas</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-qr.php')) ?>"><?= ui_icon('qr', 'ui-icon nav-icon') ?><span>QR Code Siswa</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kedatangan.php')) ?>"><?= ui_icon('log-in', 'ui-icon nav-icon') ?><span>Presensi Kedatangan</span></a>
+                <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kepulangan.php')) ?>"><?= ui_icon('log-out', 'ui-icon nav-icon') ?><span>Presensi Kepulangan</span></a>
+                <a class="dashboard-nav-link active" href="<?= escape_html($baseUrl) ?>" aria-current="page"><?= ui_icon('calendar', 'ui-icon nav-icon') ?><span>Mata Pelajaran &amp; Jadwal</span></a>
             </nav>
             <div class="dashboard-sidebar-bottom">
                 <div class="dashboard-account">
-                    <span class="account-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($operator['username'], 0, 1))) ?></span>
+                    <span class="account-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span>
                     <span class="account-copy"><strong><?= escape_html($operator['username']) ?></strong><small><?= escape_html($operator['role_name']) ?></small></span>
                 </div>
-                <form action="<?= escape_html(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>"><button class="sidebar-logout" type="submit"><span aria-hidden="true">↗</span>Keluar dari akun</button></form>
+                <form action="<?= escape_html(app_url('logout.php')) ?>" method="post"><input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>"><button class="sidebar-logout" type="submit"><?= ui_icon('log-out', 'ui-icon') ?><span>Keluar dari akun</span></button></form>
             </div>
         </aside>
         <main class="dashboard-main">
             <header class="dashboard-topbar">
                 <button class="dashboard-menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="dashboard-sidebar"><span></span><span></span><span></span></button>
                 <div class="dashboard-heading"><h1>Manajemen Mata Pelajaran dan Jadwal</h1><p class="operator-current-date">Kelola mata pelajaran dan jadwal belajar berdasarkan penugasan yang tersedia.</p></div>
-                <div class="operator-user-label"><span class="operator-user-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($operator['username'], 0, 1))) ?></span><strong><?= escape_html($operator['role_name']) ?></strong></div>
+                <div class="operator-user-label"><span class="operator-user-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span><strong><?= escape_html($operator['role_name']) ?></strong></div>
             </header>
             <section class="dashboard-content operator-management-content">
                 <div class="management-overview">

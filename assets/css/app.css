@@ -4718,3 +4718,904 @@ input {
 .report-dist-progress.is-red::-moz-progress-bar {
     background: #c0392b;
 }
+
+/* ==========================================================================
+   FINALISASI UI/UX — SISTEM DESAIN FIGMA SMPN 1 BARAT
+   Tokens: #103B80 (dark), #2B63B2 (active), #1455C0 (primary), #F4F8FF (bg),
+           #FFFFFF (surface), #172B4D (text), #64748B (muted), #E2E8F0 (border)
+   ========================================================================== */
+
+:root {
+    --fg-dark: #103b80;
+    --fg-active: #2b63b2;
+    --fg-primary: #1455c0;
+    --fg-primary-hover: #0f469e;
+    --fg-primary-active: #0c3a85;
+    --fg-bg: #f4f8ff;
+    --fg-surface: #ffffff;
+    --fg-text: #172b4d;
+    --fg-muted: #64748b;
+    --fg-border: #e2e8f0;
+    --fg-green-bg: #e7f6ed;
+    --fg-green-fg: #1f7a44;
+    --fg-amber-bg: #fff3d8;
+    --fg-amber-fg: #805115;
+    --fg-blue-bg: #e6efff;
+    --fg-blue-fg: #1455c0;
+    --fg-red-bg: #fdecef;
+    --fg-red-fg: #a52b35;
+    --fg-slate-bg: #eef2f6;
+    --fg-slate-fg: #475569;
+    --blue: #1455c0;
+    --blue-dark: #0f469e;
+    --muted: #64748b;
+}
+
+/* Unified Lucide-style inline SVG icon sizing */
+.ui-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ui-icon-sm {
+    width: 14px;
+    height: 14px;
+}
+
+/* Remove all legacy Unicode pseudo-element icons */
+.operator-dashboard-shell .dashboard-nav-link .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href="#ringkasan"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href="#tren"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href="#perhatian"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href="#aktivitas"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href*="operator-users.php"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href*="operator-classes.php"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href*="operator-schedule.php"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href*="operator-qr.php"] .nav-marker::before,
+.operator-dashboard-shell .dashboard-nav-link[href*="presensi-kedatangan.php"] .nav-marker::before {
+    content: none;
+}
+
+/* Unified Figma Shell & Sidebar across ALL 8 roles & ALL pages */
+.dashboard-page {
+    background: var(--fg-bg);
+    color: var(--fg-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard-shell,
+.operator-dashboard-shell {
+    grid-template-columns: 244px minmax(0, 1fr);
+}
+
+.dashboard-sidebar,
+.operator-dashboard-shell .dashboard-sidebar {
+    gap: 6px;
+    padding: 22px 14px 14px;
+    background: var(--fg-dark);
+    color: #fff;
+}
+
+.dashboard-brand,
+.operator-dashboard-shell .dashboard-brand {
+    min-height: 48px;
+    gap: 10px;
+    padding: 0 2px 14px;
+    border-bottom: 1px solid rgba(219, 233, 252, .16);
+}
+
+.dashboard-brand img,
+.operator-dashboard-shell .dashboard-brand img {
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--fg-active);
+    object-fit: contain;
+}
+
+.dashboard-brand strong,
+.operator-dashboard-shell .dashboard-brand strong {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #fff;
+}
+
+.dashboard-brand small,
+.operator-dashboard-shell .dashboard-brand small {
+    margin-top: 3px;
+    font-size: 10px;
+    color: #dbe9fc;
+}
+
+.dashboard-sidebar-collapse {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    margin: 2px 0 2px auto;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fg-active);
+    color: #fff;
+    cursor: pointer;
+    transition: background .14s ease, transform .18s ease;
+}
+
+.dashboard-sidebar-collapse:hover {
+    background: #3672c6;
+}
+
+.dashboard-sidebar-collapse:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.sidebar-section-label,
+.operator-dashboard-shell .sidebar-section-label {
+    margin: 12px 10px 4px;
+    color: rgba(219, 233, 252, .72);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.dashboard-navigation,
+.operator-dashboard-shell .dashboard-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dashboard-nav-link,
+.operator-dashboard-shell .dashboard-nav-link {
+    min-height: 40px;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    color: #dbe9fc;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background .14s ease, color .14s ease;
+}
+
+.dashboard-nav-link:hover,
+.operator-dashboard-shell .dashboard-nav-link:hover {
+    background: rgba(43, 99, 178, .55);
+    color: #fff;
+}
+
+.dashboard-nav-link:focus-visible,
+.operator-dashboard-shell .dashboard-nav-link:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+.dashboard-nav-link.active,
+.operator-dashboard-shell .dashboard-nav-link.active {
+    border-color: transparent;
+    background: var(--fg-active);
+    color: #fff;
+    font-weight: 600;
+}
+
+.dashboard-nav-link .nav-icon {
+    opacity: .9;
+}
+
+.dashboard-nav-link.active .nav-icon {
+    opacity: 1;
+}
+
+.dashboard-sidebar-bottom,
+.operator-dashboard-shell .dashboard-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(219, 233, 252, .16);
+}
+
+.dashboard-account,
+.operator-dashboard-shell .dashboard-account {
+    gap: 10px;
+    padding: 4px 8px 10px;
+}
+
+.account-avatar,
+.operator-dashboard-shell .account-avatar {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--fg-active);
+    color: #fff;
+}
+
+.account-copy strong,
+.operator-dashboard-shell .account-copy strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.account-copy small,
+.operator-dashboard-shell .account-copy small {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #dbe9fc;
+}
+
+.sidebar-logout,
+.operator-dashboard-shell .sidebar-logout {
+    min-height: 38px;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    color: #dbe9fc;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background .14s ease, color .14s ease;
+}
+
+.sidebar-logout:hover,
+.operator-dashboard-shell .sidebar-logout:hover {
+    border: 0;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+}
+
+.sidebar-logout:focus-visible,
+.operator-dashboard-shell .sidebar-logout:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+.sidebar-logout span {
+    transform: none;
+    font-size: inherit;
+}
+
+/* Unified Collapsed Sidebar (Desktop) */
+@media (min-width: 901px) {
+    .operator-dashboard-shell.sidebar-collapsed {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .operator-dashboard-shell.sidebar-collapsed .dashboard-nav-link > span:not(.nav-icon),
+    .operator-dashboard-shell.sidebar-collapsed .sidebar-logout > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .operator-dashboard-shell.sidebar-collapsed .dashboard-nav-link,
+    .operator-dashboard-shell.sidebar-collapsed .sidebar-logout {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .operator-dashboard-shell.sidebar-collapsed .dashboard-account {
+        justify-content: center;
+        padding: 4px 0 10px;
+    }
+
+    .operator-dashboard-shell.sidebar-collapsed .dashboard-sidebar-collapse {
+        margin: 2px auto;
+        transform: rotate(180deg);
+    }
+}
+
+/* Unified Figma Header */
+.dashboard-topbar,
+.operator-dashboard-shell .dashboard-topbar {
+    min-height: 76px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--fg-border);
+    background: var(--fg-surface);
+}
+
+.dashboard-heading h1,
+.operator-dashboard-shell .dashboard-heading h1 {
+    color: var(--fg-text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+}
+
+.dashboard-heading > p:last-child,
+.operator-current-date {
+    margin: 3px 0 0;
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.dashboard-breadcrumb {
+    margin: 0 0 4px;
+    color: var(--fg-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .04em;
+}
+
+.operator-user-label {
+    gap: 8px;
+    color: var(--fg-text);
+    font-size: 12px;
+}
+
+.operator-user-avatar {
+    width: 30px;
+    height: 30px;
+    background: var(--fg-blue-bg);
+    color: var(--fg-primary);
+}
+
+.dashboard-date {
+    border: 1px solid var(--fg-border);
+    border-radius: 10px;
+    background: var(--fg-bg);
+}
+
+.dashboard-date span {
+    color: var(--fg-muted);
+    font-size: 11px;
+}
+
+.dashboard-date strong {
+    color: var(--fg-text);
+    font-size: 12px;
+}
+
+/* Unified Figma Content & Welcome */
+.dashboard-content,
+.operator-dashboard-shell .dashboard-content {
+    width: 100%;
+    max-width: 1440px;
+    padding: 24px 32px;
+}
+
+.dashboard-welcome,
+.operator-dashboard-shell .dashboard-welcome {
+    min-height: auto;
+    padding: 0 0 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.dashboard-welcome h2,
+.operator-dashboard-shell .dashboard-welcome h2 {
+    color: var(--fg-text);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+.dashboard-welcome > div > span,
+.operator-dashboard-shell .dashboard-welcome > div > span {
+    margin-top: 6px;
+    color: var(--fg-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.operator-data-chip,
+.welcome-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--fg-blue-bg);
+    color: var(--fg-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+/* Unified KPI Stat Cards & Content Cards (Figma flat 1px border, no stripes) */
+.dashboard-metrics,
+.operator-dashboard-shell .dashboard-metrics {
+    gap: 14px;
+    margin: 0 0 18px;
+}
+
+.dashboard-metric,
+.operator-dashboard-shell .dashboard-metric,
+.management-overview-card {
+    min-height: 100px;
+    padding: 18px 20px;
+    border: 1px solid var(--fg-border);
+    border-radius: 14px;
+    background: var(--fg-surface);
+    box-shadow: none;
+}
+
+.dashboard-metric::before {
+    display: none;
+}
+
+.metric-label,
+.operator-dashboard-shell .metric-label,
+.management-overview-card span {
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.metric-value,
+.operator-dashboard-shell .metric-value,
+.management-overview-card strong {
+    margin-top: 8px;
+    color: var(--fg-text);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
+.metric-detail,
+.operator-dashboard-shell .metric-detail {
+    margin-top: 6px;
+    color: var(--fg-muted);
+    font-size: 11px;
+}
+
+.dashboard-panels,
+.operator-dashboard-shell .dashboard-panels {
+    gap: 16px;
+    margin-top: 0;
+}
+
+.dashboard-panel,
+.operator-dashboard-shell .dashboard-panel,
+.management-card {
+    border: 1px solid var(--fg-border);
+    border-radius: 16px;
+    background: var(--fg-surface);
+    box-shadow: none;
+}
+
+.management-card {
+    padding: 20px;
+}
+
+.panel-heading,
+.operator-dashboard-shell .panel-heading {
+    min-height: 60px;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.panel-heading h2,
+.operator-dashboard-shell .panel-heading h2,
+.management-card-heading h2 {
+    color: var(--fg-text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.panel-heading p,
+.operator-dashboard-shell .panel-heading p,
+.management-card-heading p {
+    margin-top: 4px;
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.operator-dashboard-shell .summary-item {
+    min-height: 48px;
+    margin: 6px 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--fg-bg);
+}
+
+.operator-dashboard-shell .summary-copy strong {
+    color: var(--fg-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.operator-dashboard-shell .summary-copy small {
+    color: var(--fg-muted);
+    font-size: 11px;
+}
+
+.operator-dashboard-shell .summary-item > b {
+    color: var(--fg-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.line-chart-path {
+    stroke: var(--fg-primary);
+    stroke-width: 2.5;
+}
+
+.line-chart-point {
+    fill: var(--fg-primary);
+}
+
+.line-chart-label {
+    fill: var(--fg-muted);
+    font-size: 11px;
+}
+
+/* Unified Tables */
+.management-table-wrap {
+    border: 0;
+    border-radius: 10px;
+}
+
+.dashboard-table,
+.operator-dashboard-shell .dashboard-table,
+.management-table {
+    color: var(--fg-text);
+    font-size: 12px;
+}
+
+.dashboard-table th,
+.operator-dashboard-shell .dashboard-table th,
+.management-table th {
+    padding: 11px 12px;
+    background: var(--fg-bg);
+    color: var(--fg-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.dashboard-table td,
+.operator-dashboard-shell .dashboard-table td,
+.management-table td {
+    padding: 13px 12px;
+    border-top: 0;
+    border-bottom: 1px solid var(--fg-border);
+    color: var(--fg-text);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dashboard-table tbody tr:hover,
+.management-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.management-table strong {
+    color: var(--fg-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.management-table small {
+    color: var(--fg-muted);
+    font-size: 11px;
+}
+
+.dashboard-empty,
+.management-empty {
+    padding: 28px 16px;
+    color: var(--fg-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Unified Status Pills (Figma exact semantic colors) */
+.status-badge,
+.management-status {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.badge-green,
+.management-status.active {
+    background: var(--fg-green-bg);
+    color: var(--fg-green-fg);
+}
+
+.badge-amber,
+.management-status.early,
+.management-status.pending {
+    background: var(--fg-amber-bg);
+    color: var(--fg-amber-fg);
+}
+
+.badge-blue,
+.management-status.blue {
+    background: var(--fg-blue-bg);
+    color: var(--fg-blue-fg);
+}
+
+.badge-violet,
+.management-status.violet {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.badge-red,
+.management-status.red {
+    background: var(--fg-red-bg);
+    color: var(--fg-red-fg);
+}
+
+.badge-slate,
+.management-status.inactive {
+    background: var(--fg-slate-bg);
+    color: var(--fg-slate-fg);
+}
+
+/* Unified Forms, Inputs & Selects */
+.management-filter-field label,
+.management-form-field label {
+    color: var(--fg-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.management-filter-field input,
+.management-filter-field select,
+.management-form-field input,
+.management-form-field select,
+.management-form-field textarea {
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--fg-border);
+    border-radius: 8px;
+    background: var(--fg-surface);
+    color: var(--fg-text);
+    font-size: 13px;
+    transition: border-color .14s ease, box-shadow .14s ease;
+}
+
+.management-filter-field input:focus,
+.management-filter-field select:focus,
+.management-form-field input:focus,
+.management-form-field select:focus,
+.management-form-field textarea:focus {
+    border-color: var(--fg-primary);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(20, 85, 192, .14);
+}
+
+.management-filter-field input:disabled,
+.management-filter-field select:disabled,
+.management-form-field input:disabled,
+.management-form-field select:disabled,
+.management-form-field textarea:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Unified Button Hierarchy & Full Interaction States */
+.management-button,
+.management-action-link,
+.correction-btn {
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid var(--fg-border);
+    border-radius: 8px;
+    background: var(--fg-surface);
+    color: var(--fg-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease, transform .08s ease;
+}
+
+.management-button.small,
+.management-action-link.small {
+    min-height: 32px;
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.management-button:hover,
+.management-action-link:hover,
+.correction-btn:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.management-button:focus-visible,
+.management-action-link:focus-visible,
+.correction-btn:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(20, 85, 192, .2);
+}
+
+.management-button:active,
+.management-action-link:active,
+.correction-btn:active {
+    transform: translateY(1px);
+}
+
+.management-button:disabled,
+.management-action-link:disabled,
+.correction-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+    pointer-events: none;
+}
+
+.management-button.primary,
+.correction-btn.primary {
+    border-color: var(--fg-primary);
+    background: var(--fg-primary);
+    color: #fff;
+}
+
+.management-button.primary:hover,
+.correction-btn.primary:hover {
+    border-color: var(--fg-primary-hover);
+    background: var(--fg-primary-hover);
+}
+
+.management-button.primary:active,
+.correction-btn.primary:active {
+    border-color: var(--fg-primary-active);
+    background: var(--fg-primary-active);
+}
+
+.management-button.danger,
+.correction-btn.danger {
+    border-color: #f6ccd3;
+    background: var(--fg-surface);
+    color: var(--fg-red-fg);
+}
+
+.management-button.danger:hover,
+.correction-btn.danger:hover {
+    border-color: #ea9ca8;
+    background: var(--fg-red-bg);
+}
+
+/* Unified Alerts & Tabs */
+.management-alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.management-alert.info {
+    border-color: #cfe0fa;
+    background: #eef4ff;
+    color: #1e4278;
+}
+
+.management-alert.success {
+    border-color: #ccebd7;
+    background: #effaf3;
+    color: #1f6b3e;
+}
+
+.management-alert.error {
+    border-color: #f6ccd3;
+    background: var(--fg-red-bg);
+    color: #9e2430;
+}
+
+.management-tab {
+    color: var(--fg-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.management-tab:hover,
+.management-tab.active {
+    color: var(--fg-primary);
+}
+
+.management-tab.active {
+    border-bottom-color: var(--fg-primary);
+}
+
+/* Unified Pagination */
+.management-pagination .management-action-link.active {
+    border-color: var(--fg-primary);
+    background: var(--fg-primary);
+    color: #fff;
+}
+
+.correction-pagination a,
+.correction-pagination span {
+    min-width: 30px;
+    height: 30px;
+    border: 1px solid var(--fg-border);
+    border-radius: 8px;
+    color: var(--fg-text);
+    font-size: 12px;
+}
+
+.correction-pagination .is-current {
+    border-color: var(--fg-primary);
+    background: var(--fg-primary);
+    color: #fff;
+}
+
+/* Unified Footer */
+.dashboard-footer,
+.operator-dashboard-shell .dashboard-footer {
+    padding: 20px 0 4px;
+    color: var(--fg-muted);
+    font-size: 11px;
+    text-align: left;
+}
+
+/* Mobile Responsive Polishing */
+@media (max-width: 900px) {
+    .dashboard-shell,
+    .operator-dashboard-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-sidebar-collapse {
+        display: none;
+    }
+
+    .dashboard-topbar,
+    .operator-dashboard-shell .dashboard-topbar {
+        min-height: 62px;
+        padding: 10px 16px;
+    }
+
+    .dashboard-content,
+    .operator-dashboard-shell .dashboard-content {
+        padding: 18px 16px;
+    }
+
+    .dashboard-welcome h2,
+    .operator-dashboard-shell .dashboard-welcome h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 680px) {
+    .dashboard-panel,
+    .management-card {
+        border-radius: 14px;
+    }
+
+    .dashboard-metric,
+    .operator-dashboard-shell .dashboard-metric,
+    .management-overview-card {
+        padding: 14px 16px;
+    }
+
+    .metric-value,
+    .operator-dashboard-shell .metric-value,
+    .management-overview-card strong {
+        font-size: 22px;
+    }
+}

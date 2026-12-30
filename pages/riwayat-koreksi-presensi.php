@@ -432,9 +432,9 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
                             <span><?= count($historyResult['rows']) ?> dari <?= (int) $historyResult['total'] ?> catatan ditampilkan · Riwayat tidak dapat diubah atau dihapus</span>
                             <nav class="correction-pagination" aria-label="Halaman riwayat koreksi">
                                 <?php if ($pageNumber > 1): ?>
-                                    <a href="<?= escape_html($baseUrl . '?' . http_build_query(array_merge($filters, ['page' => $pageNumber - 1]))) ?>" aria-label="Halaman sebelumnya">‹</a>
+                                    <a href="<?= escape_html($baseUrl . '?' . http_build_query(array_merge($filters, ['page' => $pageNumber - 1]))) ?>" aria-label="Halaman sebelumnya"><?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?></a>
                                 <?php else: ?>
-                                    <span class="is-disabled" aria-hidden="true">‹</span>
+                                    <span class="is-disabled" aria-hidden="true"><?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?></span>
                                 <?php endif; ?>
                                 <?php
                                 $startPage = max(1, $pageNumber - 2);
@@ -444,9 +444,9 @@ $backUrl = $isDetailView ? $baseUrl . '?' . $queryFilters : $homeUrl;
                                     <a class="<?= $page === $pageNumber ? 'is-current' : '' ?>" href="<?= escape_html($baseUrl . '?' . http_build_query(array_merge($filters, ['page' => $page]))) ?>"<?= $page === $pageNumber ? ' aria-current="page"' : '' ?>><?= $page ?></a>
                                 <?php endfor; ?>
                                 <?php if ($pageNumber < (int) $historyResult['page_count']): ?>
-                                    <a href="<?= escape_html($baseUrl . '?' . http_build_query(array_merge($filters, ['page' => $pageNumber + 1]))) ?>" aria-label="Halaman berikutnya">›</a>
+                                    <a href="<?= escape_html($baseUrl . '?' . http_build_query(array_merge($filters, ['page' => $pageNumber + 1]))) ?>" aria-label="Halaman berikutnya"><?= ui_icon('chevron-right', 'ui-icon ui-icon-sm') ?></a>
                                 <?php else: ?>
-                                    <span class="is-disabled" aria-hidden="true">›</span>
+                                    <span class="is-disabled" aria-hidden="true"><?= ui_icon('chevron-right', 'ui-icon ui-icon-sm') ?></span>
                                 <?php endif; ?>
                             </nav>
                         </div>

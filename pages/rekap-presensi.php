@@ -843,9 +843,9 @@ $exportQueryBase = $buildQuery(['page' => '']);
                             <span><?= count($detailResult['rows']) ?> dari <?= (int) $detailResult['total'] ?> catatan ditampilkan</span>
                             <nav class="correction-pagination" aria-label="Halaman laporan">
                                 <?php if ($filters['page'] > 1): ?>
-                                    <a href="<?= escape_html($baseUrl . '?' . $buildQuery(['page' => (string) ($filters['page'] - 1)])) ?>" aria-label="Halaman sebelumnya">‹</a>
+                                    <a href="<?= escape_html($baseUrl . '?' . $buildQuery(['page' => (string) ($filters['page'] - 1)])) ?>" aria-label="Halaman sebelumnya"><?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?></a>
                                 <?php else: ?>
-                                    <span class="is-disabled" aria-hidden="true">‹</span>
+                                    <span class="is-disabled" aria-hidden="true"><?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?></span>
                                 <?php endif; ?>
                                 <?php
                                 $sp = max(1, $filters['page'] - 2);
@@ -855,9 +855,9 @@ $exportQueryBase = $buildQuery(['page' => '']);
                                     <a class="<?= $p === $filters['page'] ? 'is-current' : '' ?>" href="<?= escape_html($baseUrl . '?' . $buildQuery(['page' => (string) $p])) ?>"<?= $p === $filters['page'] ? ' aria-current="page"' : '' ?>><?= $p ?></a>
                                 <?php endfor; ?>
                                 <?php if ($filters['page'] < (int) $detailResult['page_count']): ?>
-                                    <a href="<?= escape_html($baseUrl . '?' . $buildQuery(['page' => (string) ($filters['page'] + 1)])) ?>" aria-label="Halaman berikutnya">›</a>
+                                    <a href="<?= escape_html($baseUrl . '?' . $buildQuery(['page' => (string) ($filters['page'] + 1)])) ?>" aria-label="Halaman berikutnya"><?= ui_icon('chevron-right', 'ui-icon ui-icon-sm') ?></a>
                                 <?php else: ?>
-                                    <span class="is-disabled" aria-hidden="true">›</span>
+                                    <span class="is-disabled" aria-hidden="true"><?= ui_icon('chevron-right', 'ui-icon ui-icon-sm') ?></span>
                                 <?php endif; ?>
                             </nav>
                         </div>

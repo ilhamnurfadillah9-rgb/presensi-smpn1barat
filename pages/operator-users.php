@@ -796,42 +796,42 @@ $formatDateTime = static function (mixed $value): string {
                 </span>
             </a>
             <button class="dashboard-sidebar-collapse" type="button" aria-label="Ciutkan navigasi" aria-expanded="true">
-                <span aria-hidden="true">‹</span>
+                <?= ui_icon('chevron-left', 'ui-icon ui-icon-sm') ?>
             </button>
             <div class="sidebar-section-label">MENU UTAMA</div>
             <nav class="dashboard-navigation" aria-label="Navigasi Operator">
                 <a class="dashboard-nav-link" href="<?= escape_html(role_home_url('operator') ?? app_url('login.php')) ?>" title="Dashboard">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('dashboard', 'ui-icon nav-icon') ?>
                     <span>Dashboard</span>
                 </a>
                 <a class="dashboard-nav-link active" href="<?= escape_html($baseUrl) ?>" title="Manajemen Pengguna" aria-current="page">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('users', 'ui-icon nav-icon') ?>
                     <span>Manajemen Pengguna</span>
                 </a>
                 <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-classes.php')) ?>">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('classes', 'ui-icon nav-icon') ?>
                     <span>Manajemen Kelas</span>
                 </a>
                 <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-qr.php')) ?>">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('qr', 'ui-icon nav-icon') ?>
                     <span>QR Code Siswa</span>
                 </a>
                 <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kedatangan.php')) ?>">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('log-in', 'ui-icon nav-icon') ?>
                     <span>Presensi Kedatangan</span>
                 </a>
                 <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/presensi-kepulangan.php')) ?>">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('log-out', 'ui-icon nav-icon') ?>
                     <span>Presensi Kepulangan</span>
                 </a>
                 <a class="dashboard-nav-link" href="<?= escape_html(app_url('pages/operator-schedule.php')) ?>">
-                    <span class="nav-marker" aria-hidden="true"></span>
+                    <?= ui_icon('calendar', 'ui-icon nav-icon') ?>
                     <span>Mata Pelajaran &amp; Jadwal</span>
                 </a>
             </nav>
             <div class="dashboard-sidebar-bottom">
                 <div class="dashboard-account">
-                    <span class="account-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($user['username'], 0, 1))) ?></span>
+                    <span class="account-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span>
                     <span class="account-copy">
                         <strong><?= escape_html($user['username']) ?></strong>
                         <small><?= escape_html($user['role_name']) ?></small>
@@ -839,7 +839,7 @@ $formatDateTime = static function (mixed $value): string {
                 </div>
                 <form action="<?= escape_html(app_url('logout.php')) ?>" method="post">
                     <input type="hidden" name="csrf_token" value="<?= escape_html(csrf_token()) ?>">
-                    <button class="sidebar-logout" type="submit"><span aria-hidden="true">↗</span>Keluar dari akun</button>
+                    <button class="sidebar-logout" type="submit"><?= ui_icon('log-out', 'ui-icon') ?><span>Keluar dari akun</span></button>
                 </form>
             </div>
         </aside>
@@ -854,7 +854,7 @@ $formatDateTime = static function (mixed $value): string {
                     <p class="operator-current-date">Kelola akun, data pegawai, dan data siswa.</p>
                 </div>
                 <div class="operator-user-label">
-                    <span class="operator-user-avatar" aria-hidden="true"><?= escape_html(strtoupper(substr($user['username'], 0, 1))) ?></span>
+                    <span class="operator-user-avatar" aria-hidden="true"><?= ui_icon('user', 'ui-icon') ?></span>
                     <strong><?= escape_html($user['role_name']) ?></strong>
                 </div>
             </header>
